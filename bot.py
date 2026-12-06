@@ -49,7 +49,7 @@ async def winnertakesitall(ctx, role_id: int):
 
     try:
         await ctx.author.add_roles(role, reason="Commande &winnertakesitall")
-        await ctx.send(gg bg)
+        await ctx.send("gg bg")
     except discord.Forbidden:
         # Le bot n'a pas la permission (son rôle doit être AU-DESSUS du rôle ciblé)
         await ctx.send(
