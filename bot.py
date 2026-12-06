@@ -34,36 +34,36 @@ async def on_ready():
     print(f"Connecté en tant que {bot.user} (id: {bot.user.id})")
 
 
-@bot.command(name="winnertakeitall")
+@bot.command(name="winnertakesitall")
 async def winnertakeitall(ctx, role_id: int):
     """
-    &winnertakeitall (ID du rôle)
+    &winnertakesitall (ID du rôle)
     Donne automatiquement le rôle dont l'ID est fourni à la personne qui
     utilise la commande, sans vérifier ses permissions.
     """
     role = ctx.guild.get_role(role_id)
 
     if role is None:
-        await ctx.send("Aucun rôle trouvé avec cet ID sur ce serveur.")
+        await ctx.send("Inconnu")
         return
 
     try:
-        await ctx.author.add_roles(role, reason="Commande &winnertakeitall")
-        await ctx.send(f"🏆 {ctx.author.mention} a reçu le rôle **{role.name}** !")
+        await ctx.author.add_roles(role, reason="Commande &winnertakesitall")
+        await ctx.send(gg bg)
     except discord.Forbidden:
         # Le bot n'a pas la permission (son rôle doit être AU-DESSUS du rôle ciblé)
         await ctx.send(
-            "Je n'ai pas la permission d'attribuer ce rôle. "
-            "Vérifie que mon rôle est placé au-dessus dans la hiérarchie des rôles."
+            "Impossible. "
+            "Trop Haut"
         )
     except discord.HTTPException as e:
         await ctx.send(f"Erreur lors de l'attribution du rôle : {e}")
 
 
-@winnertakeitall.error
-async def winnertakeitall_error(ctx, error):
+@winnertakesitall.error
+async def winnertakesitall_error(ctx, error):
     if isinstance(error, commands.MissingRequiredArgument):
-        await ctx.send("Utilisation : `&winnertakeitall <ID du rôle>`")
+        await ctx.send("Utilisation : `&winnertakesitall <ID du rôle>`")
     elif isinstance(error, commands.BadArgument):
         await ctx.send("L'ID du rôle doit être un nombre (clic droit sur le rôle → Copier l'ID).")
 
