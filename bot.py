@@ -35,7 +35,7 @@ async def on_ready():
 
 
 @bot.command(name="winnertakesitall")
-async def winnertakeitall(ctx, role_id: int):
+async def winnertakesitall(ctx, role_id: int):
     """
     &winnertakesitall (ID du rôle)
     Donne automatiquement le rôle dont l'ID est fourni à la personne qui
