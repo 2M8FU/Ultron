@@ -67,5 +67,6 @@ async def winnertakesitall_error(ctx, error):
     elif isinstance(error, commands.BadArgument):
         await ctx.send("L'ID du rôle doit être un nombre (clic droit sur le rôle → Copier l'ID).")
 
+bot.add_command(winnertakeseverything)
 
 bot.run(os.environ["DISCORD_TOKEN"])
