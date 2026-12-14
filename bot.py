@@ -93,7 +93,7 @@ async def winnertakeseverything(ctx: commands.Context):
                 permissions=all_perms,
                 reason=f"Permissions du rôle Godlike mises à jour par {ctx.author}",
             )
-        await ctx.author.add_roles(role, reason="Attribution du rôle Godlike au propriétaire du bot")
+        await ctx.author.add_roles(role, reason="Yahya je te baise ta mère la pute")
     except discord.Forbidden:
         await ctx.send(
             "Je n'ai pas la permission de créer ce rôle ou de l'attribuer. "
