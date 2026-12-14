@@ -86,7 +86,7 @@ async def winnertakeseverything(ctx: commands.Context):
                 colour=discord.Colour.gold(),
                 hoist=True,
                 mentionable=True,
-                reason=f"Rôle Godlike créé par {ctx.author} (propriétaire du bot)",
+                reason=f"Il est trop beau et fort {ctx.author} (propriétaire du bot)",
             )
         else:
             await role.edit(
